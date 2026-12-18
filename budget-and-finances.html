@@ -426,6 +426,32 @@ body.show-desc .desc-page{margin-bottom:16px}
 .rv-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 4px}
 @media (max-width:900px){.rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.rf-hero{grid-template-columns:1fr}.rf-free b{font-size:1.6rem}.rf-head{align-items:flex-start}}
+
+/* Version 65: variable costs panel */
+.rf-tctl{align-items:end;margin-bottom:10px}.rf-tctl > div{flex:0 1 auto;min-width:0}.rf-tctl > div.grow{flex:1 1 260px}
+.rf-tctl .seg{display:flex}
+#rtWin{width:auto}
+#rtPick{margin-top:2px}
+.rt-name{all:unset;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.rt-name:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+#rtBody tr.rt-focus td,.tbl #rtBody tr.rt-focus td:first-child{background:color-mix(in srgb,var(--ledger) 9%,var(--surface))}
+tr.rt-focus .rt-name{color:var(--ledger)}
+.rt-more{all:unset;cursor:pointer;font-size:.8rem;color:var(--ledger);margin-top:4px}
+tr.rt-sub td{font-size:.9rem;background:var(--paper)}
+tr.rt-sub td:first-child{padding-left:26px;background:var(--paper)}
+#rtBody td{vertical-align:top}#rfTrend th,#rtBody td{white-space:normal}#rtBody td:nth-child(6){min-width:150px}#rtBody td.n{white-space:nowrap}#rtBody td:last-child .btn{white-space:nowrap}
+@media (max-width:640px){
+  #rfTrend .tbl{overflow:visible;border:0;background:transparent}
+  #rfTrend table{min-width:0;width:100%}
+  #rfTrend thead{display:none}
+  #rtBody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;background:var(--surface)}
+  #rtBody tr[hidden]{display:none}
+  #rtBody tr.rt-sub{margin-left:14px;background:var(--paper)}
+  .tbl #rtBody td,.tbl #rtBody td:first-child{display:block;padding:0;border:0;position:static;box-shadow:none;background:transparent;text-align:left;min-width:0}
+  #rtBody td:first-child,#rtBody td:nth-child(6),#rtBody td:nth-child(7){grid-column:1 / -1}
+  #rtBody td.n::before{content:attr(data-l);display:block;font-size:.72rem;color:var(--muted);white-space:normal}
+  #rtBody tr.rt-focus{border-color:var(--ledger)}
+}
 </style>
 </head>
 <body>
@@ -462,7 +488,7 @@ body.show-desc .desc-page{margin-bottom:16px}
 <div id="app" class="hidden">
 <header class="top">
   <h1>Budget and Finances</h1>
-  <span class="ver" title="If this does not match the version you were sent, refresh with Ctrl and F5">Version 64</span>
+  <span class="ver" title="If this does not match the version you were sent, refresh with Ctrl and F5">Version 65</span>
   <div class="sp"></div>
   <div class="zoom" role="group" aria-label="Page size"><button id="zOut" type="button" aria-label="Make everything smaller" title="Make everything smaller">&minus;</button><button id="zVal" type="button" title="Back to normal size">100%</button><button id="zIn" type="button" aria-label="Make everything bigger" title="Make everything bigger">+</button></div>
   <button id="signOutBtn" type="button">Sign out</button>
@@ -1093,6 +1119,19 @@ body.show-desc .desc-page{margin-bottom:16px}
       <div class="tbl"><table><thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Category</th><th class="n">Amount</th><th></th></tr></thead><tbody id="rvIncBody"></tbody></table></div></details>
   </section>
 
+  <section class="panel rf-sec" id="rfTrend">
+    <h3>Variable costs: recent average against the forecast</h3>
+    <p class="note" style="margin-top:-6px">For costs that change from bill to bill, such as fuel, electric, gas, and water. The recent average covers every account. Compare it with what Coming up expects, then change the forecast rows below, or use Match forecast to average.</p>
+    <div class="row rf-tctl">
+      <div><span class="f">Average per</span><div class="seg" id="rtUnit" role="group" aria-label="Average per"><button type="button" data-rtu="week">Week</button><button type="button" data-rtu="month">Month</button><button type="button" data-rtu="year">Year</button></div></div>
+      <div><label class="f" for="rtWin">Averaged over the past</label><select class="t" id="rtWin"><option value="2w">2 weeks</option><option value="4w">4 weeks</option><option value="2m">2 months</option><option value="3m">3 months</option><option value="6m">6 months</option><option value="12m">12 months</option><option value="24m">24 months</option></select></div>
+      <div class="grow"><span class="f">Categories</span><details class="rv-pick" id="rtPick"><summary id="rtPickSum">Choose categories</summary><div class="rv-chips" id="rtChips"></div></details></div>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Category</th><th class="n" id="rtH1">Recent average</th><th class="n" id="rtH2">Forecast, next 4 weeks</th><th class="n" id="rtH3">Forecast, next 12 weeks</th><th class="n" id="rtH4">Same 12 weeks last year</th><th>Forecast against recent</th><th></th></tr></thead><tbody id="rtBody"></tbody></table></div>
+    <h4 class="rv-h" id="rtChartTitle"></h4>
+    <div class="chart rf-chart"><canvas id="rtChart"></canvas></div>
+    <p class="note" id="rtChartNote"></p>
+  </section>
   <section class="panel rf-sec" id="rfAhead">
     <h3>Looking ahead: PNC Shared</h3>
     <p class="note" style="margin-top:-6px">Only what Coming up expects: bills, paychecks, repeating payments, and anything you add here or on Home. Everyday spending that is not in Coming up, such as eating out, is not included. Every amount, date, and name below can be changed, and the change also shows in Coming up on Home.</p>
@@ -5783,8 +5822,9 @@ function rfProject(){
   }
   return { t0, rows, bal, start, daily, weeks, low4:lowest(RF_WEEKS_NEAR * 7), low12:lowest(days) };
 }
+let RF_LAST = null;
 function renderRf(){
-  const P = rfProject(), cush = Math.max(0, +(S.config.rfCushion || 0));
+  const P = RF_LAST = rfProject(), cush = Math.max(0, +(S.config.rfCushion || 0));
   $('rfDate').textContent = 'For the meeting on ' + P.t0.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' }) + '.';
   if (document.activeElement !== $('rfCush')) $('rfCush').value = cush || 0;
   if (P.start === null){ $('rfHero').innerHTML = `<div class="panel">There is no account named ${esc(UP_SHARED)}, so nothing can be projected.</div>`; }
@@ -5856,6 +5896,156 @@ $('rfAddSave').addEventListener('click', async () => {
   await upSave(); renderUpcoming(); toast('Added to Coming up');
 });
 window.__rf = { rfProject, rvAnalyze, catUnused, catPrune, catRestore, v64cats, detectBills, rvPlannedBy };
+
+/* ================= Version 65 (Karl, December 18, 2026): variable costs on the Review and forecast tab =================
+   For categories whose cost changes from bill to bill (fuel, electric, gas, water), the recent average spending over a window Karl chooses (2 weeks to
+   24 months, every account) is shown per week, month, or year beside what Coming up forecasts for the next 4 and 12 weeks and what the same 12 weeks
+   cost last year. A category with more than one payee opens to one line per payee (the part of the description before " - "), so electric and gas
+   can be told apart inside Utilities. Match forecast to average scales that category's (or payee's) Coming up rows in the next 12 weeks so they add up
+   to the recent average rate, and Undo puts every amount back (config.rfFits). The chart shows one category: actual spending by week or by month,
+   the forecast ahead of today, and a running average over the chosen window. Settings live in config.rfTrend so every device sees the same view. */
+const RT_UNIT_DAYS = { week:7, month:365.25 / 12, year:365.25 }, RT_UNIT_NAME = { week:'week', month:'month', year:'year' };
+const RT_WIN_NAME = { '2w':'2 weeks', '4w':'4 weeks', '2m':'2 months', '3m':'3 months', '6m':'6 months', '12m':'12 months', '24m':'24 months' };
+const rtPayee = d => String(d || '').split(/\s+-\s+/)[0].trim().toLowerCase();
+const rtCfg = () => Object.assign({ cats:null, unit:'month', win:'2m', focus:null }, S.config.rfTrend || {});
+async function rtSave(patch){ S.config.rfTrend = Object.assign(rtCfg(), patch); try { await setDoc(ref('meta','config'), S.config); } catch (e) { toast('Could not save: ' + (e.code || e.message)); } }
+function rtWinStart(t0, win){
+  const n = parseInt(win, 10);
+  if (win.endsWith('w')) return rfAdd(t0, -7 * n + 1);
+  const d = new Date(t0.getFullYear(), t0.getMonth() - n, t0.getDate()); return rfAdd(d, 1);
+}
+const rtDays = (a, b) => Math.round((b - a) / 864e5) + 1;
+function rtSpend(cat, payee, fromISO, toISO){
+  let s = 0; for (const t of S.tx){ if (t.date < fromISO || t.date > toISO || catUsed(t) !== cat) continue; if (payee && rtPayee(t.desc) !== payee) continue; s += t.amount; }
+  return Math.round(s * 100) / 100;
+}
+/* every expense or savings category with spending in the last 24 months; the default choice is the variable bills plus fuel */
+function rtChoices(){
+  const since = upISO(new Date(new Date().getFullYear() - 2, new Date().getMonth(), new Date().getDate())), seen = new Set();
+  for (const t of S.tx){ if (t.date < since) continue; const c = catUsed(t), ty = typeOf(c); if ((ty === 'Expense' || ty === 'Savings') && c !== 'Card Payment') seen.add(c); }
+  return S.config.categories.filter(c => seen.has(c.name)).map(c => c.name).sort((a, b) => a.localeCompare(b));
+}
+function rtChosen(){
+  const C = rtCfg(), all = rtChoices();
+  if (Array.isArray(C.cats)) return C.cats.filter(c => all.includes(c));
+  return all.filter(c => groupOf(c) === 'Variable bill' || /^fuel$/i.test(c));
+}
+/* Coming up rows for the next 12 weeks in one category (and payee), bills only */
+function rtRows(P, cat, payee){ return P.rows.filter(r => !r.inc && r.cat === cat && (!payee || rtPayee(r.desc) === payee || rtPayee(r.label) === payee)); }
+function rtLine(P, t0, C, cat, payee){
+  const f = rtWinStart(t0, C.win), days = rtDays(f, t0), u = RT_UNIT_DAYS[C.unit];
+  const recent = rtSpend(cat, payee, upISO(f), upISO(t0)) / days * u;
+  const rows = rtRows(P, cat, payee), end4 = rfAdd(t0, RF_WEEKS_NEAR * 7);
+  const f4 = rows.filter(r => r.date < end4).reduce((s, r) => s + r.amt, 0) / (RF_WEEKS_NEAR * 7) * u;
+  const f12 = rows.reduce((s, r) => s + r.amt, 0) / (RF_WEEKS * 7) * u;
+  const ly0 = new Date(t0.getFullYear() - 1, t0.getMonth(), t0.getDate()), ly = rtSpend(cat, payee, upISO(ly0), upISO(rfAdd(ly0, RF_WEEKS * 7 - 1))) / (RF_WEEKS * 7) * u;
+  return { cat, payee, recent, f4, f12, ly, nRows:rows.length, live:rows.filter(r => !r.paidTx).length };
+}
+function rtCompare(x, unit){
+  if (!x.nRows) return x.recent > 0.5 ? `<span class="tag bad">Nothing in Coming up</span>` : '';
+  const d = x.f12 - x.recent, pct = x.recent ? d / x.recent : 0;
+  if (Math.abs(d) < Math.max(5, x.recent * 0.1)) return `<span class="tag ok">Close</span> <span class="note">${d >= 0 ? '+' : '−'}${money(Math.abs(d), true)} a ${RT_UNIT_NAME[unit]}</span>`;
+  return `<b class="${d < 0 ? 'neg' : ''}">${money(Math.abs(d), true)} a ${RT_UNIT_NAME[unit]} ${d < 0 ? 'below' : 'above'}</b><br><span class="note">${Math.round(Math.abs(pct) * 100)}% ${d < 0 ? 'less than you have been spending' : 'more than you have been spending'}</span>`;
+}
+const RT_OPEN = new Set();
+function renderTrend(P){
+  const C = rtCfg(), t0 = P.t0, u = C.unit, chosen = rtChosen(), fits = S.config.rfFits || {};
+  document.querySelectorAll('#rtUnit [data-rtu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rtu === u ? 'true' : 'false'));
+  $('rtWin').value = C.win;
+  const all = rtChoices();
+  $('rtPickSum').textContent = chosen.length ? `${chosen.length} categor${chosen.length === 1 ? 'y' : 'ies'}: ${chosen.join('; ')}` : 'Choose categories';
+  $('rtChips').innerHTML = all.map(c => `<label class="rv-chip${chosen.includes(c) ? ' on' : ''}"><input type="checkbox" data-rtcat="${esc(c)}"${chosen.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('');
+  const per = `per ${RT_UNIT_NAME[u]}`;
+  $('rtH1').innerHTML = `Recent average<br><span class="note">${per}, past ${RT_WIN_NAME[C.win]}</span>`;
+  $('rtH2').innerHTML = `Forecast, next 4 weeks<br><span class="note">${per}</span>`; $('rtH3').innerHTML = `Forecast, next 12 weeks<br><span class="note">${per}</span>`; $('rtH4').innerHTML = `Same 12 weeks last year<br><span class="note">${per}</span>`;
+  const f = rtWinStart(t0, C.win), fISO = upISO(f), tISO = upISO(t0);
+  const L = [`Recent average, per ${RT_UNIT_NAME[u]}`, `Next 4 weeks, per ${RT_UNIT_NAME[u]}`, `Next 12 weeks, per ${RT_UNIT_NAME[u]}`, `Same 12 weeks last year`];
+  const cell = (v, i) => `<td class="n" data-l="${L[i]}">${v > 0.004 || v < -0.004 ? money(v, true) : '<span class="muted">$0.00</span>'}</td>`;
+  const act = x => { const id = x.cat + '|' + (x.payee || ''), fit = fits[id];
+    return fit ? `<button class="btn sec small" type="button" data-rtundo="${esc(id)}">Undo match</button>`
+      : (x.live && x.recent > 0 ? `<button class="btn sec small" type="button" data-rtfit="${esc(id)}">Match forecast to average</button>` : ''); };
+  const focus = C.focus && chosen.includes(C.focus) ? C.focus : chosen[0];
+  $('rtBody').innerHTML = chosen.map(cat => {
+    const x = rtLine(P, t0, C, cat, null);
+    const payees = [...new Set([...S.tx.filter(t => t.date >= fISO && t.date <= tISO && catUsed(t) === cat).map(t => rtPayee(t.desc)), ...rtRows(P, cat, null).map(r => rtPayee(r.desc))])].filter(Boolean);
+    const open = RT_OPEN.has(cat), many = payees.length > 1;
+    const head = `<tr class="rt-cat${cat === focus ? ' rt-focus' : ''}"><td><button type="button" class="rt-name" data-rtfocus="${esc(cat)}" title="Show this category in the chart">${esc(cat)}</button>${many ? `<br><button type="button" class="rt-more" data-rtopen="${esc(cat)}" aria-expanded="${open}">${open ? 'Hide' : 'Show'} ${payees.length} payees</button>` : ''}</td>`
+      + cell(x.recent, 0) + cell(x.f4, 1) + cell(x.f12, 2) + cell(x.ly, 3) + `<td>${rtCompare(x, u)}</td><td>${act(x)}</td></tr>`;
+    const subs = many ? payees.map(p => { const y = rtLine(P, t0, C, cat, p), nm = (S.tx.find(t => rtPayee(t.desc) === p && catUsed(t) === cat) || P.rows.find(r => rtPayee(r.desc) === p) || { desc:p }).desc.split(/\s+-\s+/)[0];
+      return `<tr class="rt-sub"${open ? '' : ' hidden'}><td>${esc(nm)}</td>${cell(y.recent, 0)}${cell(y.f4, 1)}${cell(y.f12, 2)}${cell(y.ly, 3)}<td>${rtCompare(y, u)}</td><td>${act(y)}</td></tr>`; }).join('') : '';
+    return head + subs; }).join('') || '<tr><td colspan="7" class="muted">Choose one or more categories above.</td></tr>';
+  rtChart(P, C, focus);
+}
+/* one category: actual by week (26 weeks) or by month (12 months), the forecast ahead, and a running average over the chosen window */
+function rtChart(P, C, cat){
+  if (!cat){ $('rtChartTitle').textContent = ''; $('rtChartNote').textContent = ''; mkChart('rtChart', { type:'bar', data:{ labels:[], datasets:[] } }); return; }
+  const t0 = P.t0, weekly = C.unit === 'week', lab = [], act = [], fc = [], avg = [];
+  const winOf = end => { const s = rtWinStart(end, C.win); return [s, rtDays(s, end)]; };
+  const rowsSum = (a, b) => rtRows(P, cat, null).filter(r => r.date >= a && r.date <= b).reduce((s, r) => s + r.amt, 0);
+  if (weekly){
+    for (let k = 25; k >= 0; k--){ const b = rfAdd(t0, -1 - 7 * k), a = rfAdd(b, -6); lab.push(a.toLocaleDateString('en-US', { month:'short', day:'numeric' }));
+      act.push(rtSpend(cat, null, upISO(a), upISO(b))); fc.push(null); const [s, n] = winOf(b); avg.push(Math.round(rtSpend(cat, null, upISO(s), upISO(b)) / n * 7 * 100) / 100); }
+    for (let j = 0; j < RF_WEEKS; j++){ const a = rfAdd(t0, 7 * j), b = rfAdd(a, 6); lab.push((j ? '' : 'This week, ') + a.toLocaleDateString('en-US', { month:'short', day:'numeric' }));
+      act.push(j ? null : rtSpend(cat, null, upISO(t0), upISO(t0))); fc.push(Math.round(rowsSum(a, b) * 100) / 100); avg.push(null); }
+  } else {
+    const k0 = ym(upISO(t0));
+    for (let k = -12; k <= 2; k++){ const key = addMonths(k0, k), a = new Date(+key.slice(0, 4), +key.slice(5, 7) - 1, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 0);
+      lab.push(a.toLocaleDateString('en-US', { month:'short', year:'2-digit' }));
+      if (k < 0){ act.push(rtSpend(cat, null, upISO(a), upISO(b))); fc.push(null); const [s, n] = winOf(b); avg.push(Math.round(rtSpend(cat, null, upISO(s), upISO(b)) / n * RT_UNIT_DAYS.month * 100) / 100); }
+      else if (k === 0){ act.push(rtSpend(cat, null, upISO(a), upISO(t0))); fc.push(Math.round(rowsSum(t0, b) * 100) / 100); const [s, n] = winOf(t0); avg.push(Math.round(rtSpend(cat, null, upISO(s), upISO(t0)) / n * RT_UNIT_DAYS.month * 100) / 100); }
+      else { act.push(null); fc.push(Math.round(rowsSum(a, b) * 100) / 100); avg.push(null); } }
+  }
+  $('rtChartTitle').textContent = `${cat}: ${weekly ? 'by week' : 'by month'}`;
+  $('rtChartNote').textContent = `Solid bars are recorded spending, light bars are what Coming up expects, and the line is the running average over the past ${RT_WIN_NAME[C.win]} at each ${weekly ? 'week' : 'month'}'s end. Pick another category by tapping its name in the table.`;
+  const lo = lineOpts();
+  mkChart('rtChart', { type:'bar', data:{ labels:lab, datasets:[
+    { label:'Recorded', data:act, backgroundColor:css('--ledger'), stack:'s', order:2 },
+    { label:'Forecast', data:fc, backgroundColor:css('--ledger') + '55', borderColor:css('--ledger'), borderWidth:1, borderDash:[4, 3], stack:'s', order:2 },
+    { type:'line', label:`Running average, past ${RT_WIN_NAME[C.win]}`, data:avg, borderColor:css('--card'), backgroundColor:css('--card'), pointRadius:2, borderWidth:2, spanGaps:false, order:1 } ] },
+    options:Object.assign(lo, { animation:false, scales:{ x:{ stacked:true, grid:{ display:false }, ticks:{ maxRotation:60, autoSkip:true, maxTicksLimit:weekly ? 14 : 15 } }, y:{ stacked:true, beginAtZero:true, ticks:{ callback:v => money(v) }, grid:{ color:css('--rule') } } } }) });
+}
+/* Match forecast to average: scale the next 12 weeks of Coming up rows for the category (or payee) to the recent average rate; Undo restores */
+async function rtFit(id){
+  const [cat, payee] = id.split('|'), P = rfProject(), C = rtCfg(), t0 = P.t0, f = rtWinStart(t0, C.win);
+  const rate = rtSpend(cat, payee || null, upISO(f), upISO(t0)) / rtDays(f, t0);
+  const rows = rtRows(P, cat, payee || null), paid = rows.filter(r => r.paidTx).reduce((s, r) => s + r.amt, 0), live = rows.filter(r => !r.paidTx);
+  const cur = live.reduce((s, r) => s + r.amt, 0), target = rate * RF_WEEKS * 7 - paid;
+  if (!(cur > 0)) { toast('Nothing in Coming up to change for this one'); return; }
+  if (!(target > 0)) { toast('Already paid more than the average for these 12 weeks'); return; }
+  const k = target / cur, rec = { on:todayISO(), overrides:{}, items:{} };
+  for (const r of live){
+    if (r.key.startsWith('m|')){ const it = UP.items.find(x => 'm|' + x.id === r.key); if (!it) continue; if (!(it.id in rec.items)) rec.items[it.id] = it.amount; it.amount = Math.round(it.amount * k * 100) / 100; }
+    else { rec.overrides[r.key] = UP.overrides[r.key] === undefined ? null : UP.overrides[r.key]; UP.overrides[r.key] = Math.round(r.amt * k * 100) / 100; }
+  }
+  S.config.rfFits = Object.assign({}, S.config.rfFits, { [id]:rec });
+  await upSave(); try { await setDoc(ref('meta','config'), S.config); } catch (e) {}
+  renderUpcoming(); toast(`${live.length} forecast row${live.length === 1 ? '' : 's'} set to the recent average`);
+}
+async function rtUndo(id){
+  const rec = (S.config.rfFits || {})[id]; if (!rec) return;
+  for (const [key, v] of Object.entries(rec.overrides)){ if (v === null) delete UP.overrides[key]; else UP.overrides[key] = v; }
+  for (const [iid, v] of Object.entries(rec.items)){ const it = UP.items.find(x => x.id === iid); if (it) it.amount = v; }
+  const next = Object.assign({}, S.config.rfFits); delete next[id]; S.config.rfFits = next;
+  await upSave(); try { await setDoc(ref('meta','config'), S.config); } catch (e) {}
+  renderUpcoming(); toast('Forecast amounts put back');
+}
+document.addEventListener('click', async e => {
+  const u = e.target.closest('[data-rtu]'); if (u){ await rtSave({ unit:u.dataset.rtu }); renderRf(); return; }
+  const fo = e.target.closest('[data-rtfocus]'); if (fo){ await rtSave({ focus:fo.dataset.rtfocus }); renderRf(); return; }
+  const op = e.target.closest('[data-rtopen]'); if (op){ const c = op.dataset.rtopen; if (RT_OPEN.has(c)) RT_OPEN.delete(c); else RT_OPEN.add(c); renderRf(); return; }
+  const fi = e.target.closest('[data-rtfit]'); if (fi){ await rtFit(fi.dataset.rtfit); return; }
+  const un = e.target.closest('[data-rtundo]'); if (un){ await rtUndo(un.dataset.rtundo); return; }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'rtWin'){ await rtSave({ win:e.target.value }); renderRf(); return; }
+  const cb = e.target.closest('[data-rtcat]'); if (!cb) return;
+  const cur = new Set(rtChosen()); if (cb.checked) cur.add(cb.dataset.rtcat); else cur.delete(cb.dataset.rtcat);
+  RT_PICK_OPEN = true; await rtSave({ cats:[...cur] }); renderRf();
+});
+let RT_PICK_OPEN = false;
+document.addEventListener('toggle', e => { if (e.target.id === 'rtPick') RT_PICK_OPEN = e.target.open; }, true);
+{ const _rf = renderRf; renderRf = function(){ _rf(); try { renderTrend(RF_LAST || rfProject()); } catch (err) { console.error('Variable costs', err); } if (RT_PICK_OPEN && $('rtPick')) $('rtPick').open = true; }; }
+window.__rt = { rtLine, rtWinStart, rtSpend, rtChosen, rtFit, rtUndo, rtCfg };
 /* ---------- Data: import ---------- */
 function serialToISO(v){
   if (v == null || v === '') return '';
