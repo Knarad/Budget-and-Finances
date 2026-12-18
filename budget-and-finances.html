@@ -368,6 +368,64 @@ body.show-desc .desc-page{margin-bottom:16px}
 #dbBody input.t.n[data-f=apr]{width:80px}
 #dbBody input[type=date].t{width:142px}
 #dbBody select.db-acct{max-width:190px}
+
+/* Version 63: What was it? suggestions */
+.ds-wrap{position:relative}
+.ds-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:300px;overflow-y:auto;background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ds-list[hidden]{display:none}
+.ds-opt{padding:9px 12px;cursor:pointer;line-height:1.3}
+.ds-opt b{font-weight:700;color:var(--ledger)}
+.ds-opt:hover,.ds-opt.on{background:var(--soft)}
+.ds-more{padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+/* Version 64: Review and forecast tab */
+#view-rf .up-amt{width:110px;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:right;font-variant-numeric:tabular-nums}
+#view-rf .up-date{width:142px;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+#view-rf .up-date.set{border-color:var(--card);background:color-mix(in srgb,var(--card) 14%,var(--surface));font-weight:700}
+#view-rf .rf-tbl table{min-width:1020px}#view-rf .rf-tbl th:first-child,#view-rf td.up-dcell{width:160px;min-width:160px}#view-rf .rf-body td{white-space:normal}#view-rf .rf-tbl th:nth-child(2){width:22%}#view-rf .rf-tbl th:nth-child(7){width:18%}#view-rf .rf-body td:nth-child(6) .tag{display:block;width:max-content;margin-bottom:2px}#view-rf .rf-body td.up-bal{white-space:nowrap;font-variant-numeric:tabular-nums}#view-rf .rf-body td.up-bal .note{white-space:normal;font-size:.75rem}#view-rf .rf-body td:last-child .btn{white-space:nowrap}
+#view-rf .up-wd{display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
+#view-rf .up-amt.set{border-color:var(--card);background:color-mix(in srgb,var(--card) 14%,var(--surface));font-weight:700}
+#view-rf .rf-body tr.upchg td,#view-rf .rf-body tr.upchg td:first-child{background:color-mix(in srgb,var(--card) 10%,var(--surface))}
+#view-rf .rf-body tr.upinc td,#view-rf .rf-body tr.upinc td:first-child{background:color-mix(in srgb,var(--in) 11%,var(--surface))}
+#view-rf .rf-body tr.upinc td:nth-child(3),#view-rf .rf-body tr.upinc td:nth-child(2){color:var(--in);font-weight:600}
+#view-rf .rf-body tr.upadd td,#view-rf .rf-body tr.upadd td:first-child{background:color-mix(in srgb,var(--ledger) 8%,var(--surface))}
+#view-rf .rf-body tr.uppaid td{background:color-mix(in srgb, var(--in) 12%, transparent)}
+#view-rf .rf-body tr.uppaid td:first-child{border-left:3px solid var(--in)}
+#view-rf .rf-body input.up-desc{min-width:150px;width:100%;padding:5px 7px;font:inherit}
+#view-rf .rf-body input.up-desc.set{border-color:var(--ledger);font-weight:600}
+#view-rf .rf-body tr.upinc input.up-desc{color:var(--in);font-weight:600}
+#view-rf .up-missed{margin:10px 0}
+.rf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rf-cush{max-width:260px}.rf-cush .t{width:140px}
+.rf-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.rf-free{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--in);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.rf-free b{font-size:1.9rem;line-height:1.1;color:var(--in);font-variant-numeric:tabular-nums}
+.rf-free.short{border-left-color:var(--out)}.rf-free.short > b{color:var(--out)}
+.rf-free.rf-today{border-left-color:var(--ledger)}.rf-free.rf-today > b{color:var(--ink)}
+.rf-free .rf-lbl{font-weight:700;font-size:.9rem}
+.rf-free .rf-sub{font-size:.82rem;color:var(--muted)}.rf-free .rf-sub b{font-size:inherit;color:var(--ink)}
+.rf-sec{margin-bottom:16px}.rf-sec > h3{margin-top:0}
+.rv-h{margin:18px 0 8px}
+.rv-filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;align-items:center}
+.rv-pick{flex:1 1 100%}.rv-pick > summary{cursor:pointer;font-size:.9rem;padding:4px 0;color:var(--ledger);font-weight:600}
+.rv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rv-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--rule);border-radius:16px;font-size:.85rem;cursor:pointer;background:var(--surface)}
+.rv-chip.on{border-color:var(--ledger);background:color-mix(in srgb,var(--ledger) 10%,var(--surface))}
+.rv-shared{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:10px 14px;margin:12px 0;border:1px solid var(--rule);border-left:5px solid var(--ledger);border-radius:8px;background:var(--surface);font-variant-numeric:tabular-nums}
+.rv-more{margin-top:14px}.rv-more > summary{cursor:pointer;font-weight:600;padding:6px 0}
+.rf-chart{height:280px;margin:10px 0}
+.rf-addbar{margin:6px 0}
+.rf-add{margin:8px 0}.rf-add .row{align-items:end}.rf-add .row > div{flex:0 1 160px;min-width:0}.rf-add .row > div.grow{flex:1 1 220px}
+.rf-add *,.rf-add *::before,.rf-add *::after{box-sizing:border-box}
+#view-rf tr.rf-wkh td{background:var(--soft);font-size:.9rem;padding-top:10px;position:static;box-shadow:none}
+#view-rf .tbl tr.rf-items > td{position:static;box-shadow:none}
+#view-rf .rf-wkh .rf-wkt{position:sticky;left:10px;display:inline-block;max-width:calc(100vw - 60px);white-space:normal}
+#view-rf .rf-items > td{padding:0 0 10px;background:var(--paper)}
+#view-rf .rf-items .rf-tbl{margin:0;border-radius:0;border-left:0;border-right:0}
+#view-rf table.rf-wk td{vertical-align:top}#view-rf .rf-wkbtn{margin-top:6px;white-space:nowrap}
+.rv-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 4px}
+@media (max-width:900px){.rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rf-hero{grid-template-columns:1fr}.rf-free b{font-size:1.6rem}.rf-head{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -404,13 +462,14 @@ body.show-desc .desc-page{margin-bottom:16px}
 <div id="app" class="hidden">
 <header class="top">
   <h1>Budget and Finances</h1>
-  <span class="ver" title="If this does not match the version you were sent, refresh with Ctrl and F5">Version 62</span>
+  <span class="ver" title="If this does not match the version you were sent, refresh with Ctrl and F5">Version 64</span>
   <div class="sp"></div>
   <div class="zoom" role="group" aria-label="Page size"><button id="zOut" type="button" aria-label="Make everything smaller" title="Make everything smaller">&minus;</button><button id="zVal" type="button" title="Back to normal size">100%</button><button id="zIn" type="button" aria-label="Make everything bigger" title="Make everything bigger">+</button></div>
   <button id="signOutBtn" type="button">Sign out</button>
 </header>
 <nav class="tabs views" role="tablist" aria-label="Views">
   <button role="tab" data-view="home" aria-selected="true">Home</button>
+  <button role="tab" data-view="rf" aria-selected="false">Review and forecast</button>
   <button role="tab" data-view="details" aria-selected="false">Details and analysis</button>
   <button role="tab" data-view="retire" aria-selected="false">Retirement</button>
   <button role="tab" data-view="cars" aria-selected="false">Vehicles</button>
@@ -431,7 +490,7 @@ body.show-desc .desc-page{margin-bottom:16px}
         <label class="f" for="fAcct">Account: paid from or deposited to</label><select class="t" id="fAcct" required></select>
         <label class="f" for="fAmt">Amount</label><input class="t" id="fAmt" type="number" inputmode="decimal" step="0.01" placeholder="0.00" required>
         <label class="check" style="margin-top:6px"><input type="checkbox" id="fRet"> This is a return or refund</label><div class="hint" id="retHint" hidden>Choose the category of the original purchase. The amount comes off that category, and the account is credited: a card owes less, and checking goes up.</div>
-        <label class="f" for="fDesc">What was it?</label><input class="t" id="fDesc" list="descList" required placeholder="For example: Walmart - Groceries"><datalist id="descList"></datalist>
+        <label class="f" for="fDesc">What was it?</label><div class="ds-wrap"><input class="t" id="fDesc" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dsList" placeholder="For example: Walmart - Groceries"><div id="dsList" class="ds-list" role="listbox" hidden></div></div><datalist id="descList"></datalist>
         <label class="f" for="fCat">Category</label><select class="t" id="fCat"></select><div class="hint" id="catHint"></div>
         <div id="toRow" class="hidden"><label class="f" for="fTo">Moved to which account?</label><select class="t" id="fTo"></select><div class="hint" id="toHint"></div></div>
         <details class="more"><summary>More options</summary><label class="f" for="fNotes">Notes</label><input class="t" id="fNotes"></details>
@@ -849,6 +908,7 @@ body.show-desc .desc-page{margin-bottom:16px}
 </section>
 <section id="tab-cats" class="hidden">
   <h2>Categories</h2>
+  <div id="ctUnused"></div>
   <p class="note" style="margin-top:-6px">The master list. Add, rename, regroup, or remove any category here. A rename or a move reaches everywhere the name is used: every transaction, the budget, the rules, Coming up, and the pay raises. Removing a category that has been used asks where its transactions, budget, and rules should go.</p>
   <div class="panel">
     <h3 style="margin-top:0">Add a category</h3>
@@ -1008,6 +1068,54 @@ body.show-desc .desc-page{margin-bottom:16px}
       </div>
       <div class="hint" id="vhCarMsg"></div>
     </div>
+  </section>
+</section>
+<section id="view-rf" class="hidden">
+  <div class="rf-head"><div><h2 style="margin:0">Review and forecast</h2><p class="note" id="rfDate" style="margin:2px 0 0"></p></div>
+    <div class="rf-cush"><label class="f" for="rfCush">Keep at least this much in PNC Shared</label><input class="t" id="rfCush" type="number" min="0" step="50" inputmode="decimal" value="0"></div></div>
+  <div class="rf-hero" id="rfHero"></div>
+
+  <section class="panel rf-sec" id="rfReview">
+    <h3>The last two weeks</h3>
+    <p class="note" id="rvRange" style="margin-top:-6px"></p>
+    <div class="rv-filter" id="rvFilter" role="group" aria-label="Accounts to review"></div>
+    <div class="kpis" id="rvKpis"></div>
+    <div id="rvShared"></div>
+    <div id="rvMissed"></div>
+    <h4 class="rv-h neg-h">Spent that was not planned</h4>
+    <p class="note" style="margin-top:-4px">Purchases in a category with no budget for that month, and the part of any purchase that went over its category's budget for the month. Nothing here was in Coming up.</p>
+    <div class="tbl"><table><thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Category</th><th class="n">Not planned</th><th class="n">Of</th><th>Why</th></tr></thead><tbody id="rvUnBody"></tbody></table></div>
+    <h4 class="rv-h">By category</h4>
+    <div class="tbl"><table><thead><tr><th>Category</th><th class="n">In Coming up</th><th class="n">Within budget</th><th class="n">Not planned</th><th class="n">Total, two weeks</th><th class="n">Budget this month</th><th class="n">Left this month</th></tr></thead><tbody id="rvCatBody"></tbody></table></div>
+    <details class="rv-more"><summary id="rvPlanSum">Everything that was planned</summary>
+      <div class="tbl"><table><thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Category</th><th class="n">Amount</th><th>Planned by</th></tr></thead><tbody id="rvPlanBody"></tbody></table></div></details>
+    <details class="rv-more"><summary id="rvIncSum">Income received</summary>
+      <div class="tbl"><table><thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Category</th><th class="n">Amount</th><th></th></tr></thead><tbody id="rvIncBody"></tbody></table></div></details>
+  </section>
+
+  <section class="panel rf-sec" id="rfAhead">
+    <h3>Looking ahead: PNC Shared</h3>
+    <p class="note" style="margin-top:-6px">Only what Coming up expects: bills, paychecks, repeating payments, and anything you add here or on Home. Everyday spending that is not in Coming up, such as eating out, is not included. Every amount, date, and name below can be changed, and the change also shows in Coming up on Home.</p>
+    <div class="chart rf-chart"><canvas id="rfChart"></canvas></div>
+    <div class="rf-addbar"><button class="btn sec small" type="button" id="rfAddBtn">Add something coming up</button></div>
+    <div class="panel rf-add" id="rfAddBox" hidden>
+      <div class="row">
+        <div><label class="f" for="rfType">Kind</label><select class="t" id="rfType"><option value="bill">Bill or purchase</option><option value="income">Income</option></select></div>
+        <div><label class="f" for="rfDateIn">Date</label><input class="t" id="rfDateIn" type="date"></div>
+        <div class="grow"><label class="f" for="rfDesc">What it is</label><input class="t" id="rfDesc" placeholder="For example: Car registration"></div>
+        <div><label class="f" for="rfAmt">Amount</label><input class="t" id="rfAmt" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div><label class="f" for="rfCat">Category</label><select class="t" id="rfCat"></select></div>
+        <div><label class="f" for="rfAcct">Account</label><select class="t" id="rfAcct"></select></div>
+        <div><label class="f" for="rfRep">Repeats</label><select class="t" id="rfRep"><option value="">Once</option><option value="weekly">Every week</option><option value="biweekly">Every two weeks</option><option value="monthly">Every month</option><option value="quarterly">Every three months</option><option value="yearly">Every year</option></select></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" type="button" id="rfAddSave">Add</button><button class="btn sec" type="button" id="rfAddCancel">Cancel</button></div>
+      <div class="err" id="rfAddErr" role="alert"></div>
+    </div>
+    <h4 class="rv-h">The next four weeks</h4>
+    <div class="tbl rf-tbl"><table><thead><tr><th>Expected</th><th>Item</th><th class="n">Typical</th><th class="n">Amount</th><th class="n">PNC Shared balance</th><th>Category</th><th>Source</th><th></th></tr></thead><tbody class="rf-body" id="rfNear"></tbody></table></div>
+    <h4 class="rv-h">The eight weeks after that</h4>
+    <p class="note" style="margin-top:-4px">One line a week. Show items opens that week to see and change what is in it.</p>
+    <div class="tbl"><table class="rf-wk"><thead><tr><th>Week</th><th class="n">Income</th><th class="n">Bills</th><th class="n">Net</th><th class="n">PNC Shared at week end</th><th class="n">Lowest that week</th><th>Largest bills</th></tr></thead><tbody id="rfFar"></tbody></table></div>
   </section>
 </section>
 <section id="view-xmas" class="hidden">
@@ -1446,8 +1554,8 @@ function fillSelects(){
   keepVal('fAcct', opts(accts, 'Choose an account')); keepVal('fTo', opts(accts, 'None')); keepVal('fCat', opts(cats, 'Let a rule decide') + '<option value="__new">+ Add a new category</option>');
   keepVal('eAcct', opts(accts)); keepVal('eTo', opts(accts, 'None')); keepVal('eCat', opts(cats, 'Let a rule decide') + '<option value="__new">+ Add a new category</option>');
   keepVal('lAcct', opts(accts, 'All accounts')); keepVal('lCat', opts(cats, 'All categories'));
-  const descs = [...new Set(S.tx.slice(-800).map(t => t.desc).filter(Boolean))].sort();
-  $('descList').innerHTML = descs.map(d => `<option value="${esc(d)}">`).join('');
+  const descs = [...new Set(S.tx.filter(t => !isHistory(t)).map(t => (t.desc || '').trim()).filter(Boolean))].sort();   // Version 63: every description entered, not only the last 800; older bank history rows are left out
+  $('descList').innerHTML = descs.map(d => `<option value="${esc(d)}">`).join(''); DS_ALL = descs;
   const months = [...new Set(S.tx.map(t => ym(t.date)))].sort().reverse();
   keepVal('lMonth', '<option value="">All months</option>' + months.map(k => `<option value="${k}">${monthLabel(k)}</option>`).join(''));
   keepVal('mMonth', months.map(k => `<option value="${k}">${monthLabel(k)}</option>`).join(''));
@@ -1459,7 +1567,7 @@ function fillSelects(){
 const statusTag = s => `<span class="tag ${s==='OK'?'ok':(s==='History'?'':'bad')}">${esc(s)}</span>`;
 const currentView = () => document.querySelector('nav.views button[aria-selected="true"]').dataset.view;
 const currentSub = () => document.querySelector('nav.subtabs button[aria-selected="true"]').dataset.tab;
-function renderAll(){ fillSelects(); fillExtra(); show('emptyNote', S.config.accounts.length === 0); document.querySelector('.overview').classList.toggle('hidden', S.tx.length === 0); if (currentView() === 'home') renderHome(); else if (currentView() === 'retire') renderRetire(); else if (currentView() === 'cars') renderVeh(); else if (currentView() === 'mkt') renderMk(); else render[currentSub()](); }
+function renderAll(){ fillSelects(); fillExtra(); show('emptyNote', S.config.accounts.length === 0); document.querySelector('.overview').classList.toggle('hidden', S.tx.length === 0); if (currentView() === 'home') renderHome(); else if (currentView() === 'retire') renderRetire(); else if (currentView() === 'cars') renderVeh(); else if (currentView() === 'mkt') renderMk(); else if (currentView() === 'rf') renderRf(); else render[currentSub()](); }
 window.__renderAll = renderAll; // for the test harness
 function monthTotals(k){
   const out = { bills:0, billsB:0, day:0, dayB:0, inc:0, out:0, byCat:{} }; const Y = +k.slice(0,4), M = +k.slice(5,7);
@@ -1518,6 +1626,52 @@ function resetForm(keep){
   $('txForm').reset(); catTouched = toTouched = false; $('fErr').textContent = ''; $('retHint').hidden = true;
   $('fDate').value = keep ? d : todayISO(); if (keep) $('fAcct').value = a; suggest();
 }
+/* Version 63 (Karl, December 8, 2026): What was it? suggests past descriptions that match what is typed. Every word typed must appear somewhere in the
+   description, in any order and in any case, so "amazon home" finds "Amazon - Home Goods" and "pets" finds "Amazon - Cat food - pets". Descriptions
+   that begin with the typed text come first, then those with a word beginning with it, then the rest, each group in A to Z order. The matched letters
+   are in bold. Arrow keys move through the list, Enter or a tap picks one, Escape closes it. Nothing shows until something is typed. */
+let DS_ALL = [], DS_HIT = [], DS_I = -1;
+function dsMatch(q){
+  const qq = q.trim().toLowerCase(); if (!qq) return [];
+  const words = qq.split(/\s+/).filter(Boolean), out = [];
+  for (const d of DS_ALL){
+    const l = d.toLowerCase(); if (!words.every(w => l.includes(w))) continue;
+    const rank = l.startsWith(qq) ? 0 : (l.split(/[^a-z0-9']+/).some(w => w.startsWith(words[0])) ? 1 : 2);
+    out.push([rank, d]);
+  }
+  return out.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1], undefined, { sensitivity:'base' })).map(x => x[1]);
+}
+function dsMark(d, q){
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), l = d.toLowerCase(), on = new Array(d.length).fill(false);
+  for (const w of words){ let k = l.indexOf(w); while (k >= 0){ for (let j = k; j < k + w.length; j++) on[j] = true; k = l.indexOf(w, k + 1); } }
+  let h = '', b = false; for (let j = 0; j < d.length; j++){ if (on[j] !== b){ h += on[j] ? '<b>' : '</b>'; b = on[j]; } h += esc(d[j]); } return h + (b ? '</b>' : '');
+}
+function dsClose(){ const L = $('dsList'); L.hidden = true; DS_I = -1; $('fDesc').setAttribute('aria-expanded', 'false'); $('fDesc').removeAttribute('aria-activedescendant'); }
+function dsShow(){
+  const q = $('fDesc').value, L = $('dsList'); DS_HIT = dsMatch(q); DS_I = -1;
+  if (!DS_HIT.length || (DS_HIT.length === 1 && DS_HIT[0] === q.trim())){ dsClose(); return; }
+  const shown = DS_HIT.slice(0, 60);
+  L.innerHTML = shown.map((d, k) => `<div class="ds-opt" role="option" id="ds${k}" data-k="${k}">${dsMark(d, q)}</div>`).join('') + (DS_HIT.length > 60 ? `<div class="ds-more">${DS_HIT.length - 60} more; keep typing to narrow the list</div>` : '');
+  L.hidden = false; L.scrollTop = 0; $('fDesc').setAttribute('aria-expanded', 'true');
+}
+function dsMove(k){
+  const opts = [...$('dsList').querySelectorAll('.ds-opt')]; if (!opts.length) return;
+  DS_I = (k + opts.length) % opts.length; opts.forEach((o, j) => o.classList.toggle('on', j === DS_I));
+  opts[DS_I].scrollIntoView({ block:'nearest' }); $('fDesc').setAttribute('aria-activedescendant', 'ds' + DS_I);
+}
+function dsPick(k){ const d = DS_HIT[k]; if (d === undefined) return; const f = $('fDesc'); f.value = d; dsClose(); f.dispatchEvent(new Event('input', { bubbles:true })); dsClose(); }
+$('fDesc').addEventListener('input', e => { if (e.isTrusted) dsShow(); });
+$('fDesc').addEventListener('keydown', e => {
+  const open = !$('dsList').hidden;
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (!open) dsShow(); dsMove(DS_I + 1); }
+  else if (e.key === 'ArrowUp' && open){ e.preventDefault(); dsMove(DS_I - 1); }
+  else if (e.key === 'Enter' && open && DS_I >= 0){ e.preventDefault(); dsPick(DS_I); }
+  else if (e.key === 'Escape' && open){ e.preventDefault(); dsClose(); }
+  else if (e.key === 'Tab') dsClose();
+});
+$('dsList').addEventListener('mousedown', e => { e.preventDefault(); const o = e.target.closest('.ds-opt'); if (o) dsPick(+o.dataset.k); });
+$('fDesc').addEventListener('blur', () => setTimeout(dsClose, 120));
+window.__ds = { dsMatch };
 $('fDesc').addEventListener('input', suggest);
 let ncFor = null, ncPrev = '';
 function openNewCat(selId){
@@ -1746,8 +1900,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal'
 const render = {};
 document.querySelectorAll('nav.views button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('nav.views button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-  show('view-home', b.dataset.view === 'home'); show('view-details', b.dataset.view === 'details'); show('view-retire', b.dataset.view === 'retire'); show('view-cars', b.dataset.view === 'cars'); show('view-mkt', b.dataset.view === 'mkt'); show('view-xmas', b.dataset.view === 'xmas');
-  if (b.dataset.view === 'home') renderHome(); else if (b.dataset.view === 'retire') renderRetire(); else if (b.dataset.view === 'cars') renderVeh(); else if (b.dataset.view === 'mkt') renderMk(); else if (b.dataset.view === 'xmas') renderXmas(); else render[currentSub()]();
+  show('view-home', b.dataset.view === 'home'); show('view-details', b.dataset.view === 'details'); show('view-retire', b.dataset.view === 'retire'); show('view-cars', b.dataset.view === 'cars'); show('view-mkt', b.dataset.view === 'mkt'); show('view-xmas', b.dataset.view === 'xmas'); show('view-rf', b.dataset.view === 'rf');
+  if (b.dataset.view === 'home') renderHome(); else if (b.dataset.view === 'retire') renderRetire(); else if (b.dataset.view === 'cars') renderVeh(); else if (b.dataset.view === 'mkt') renderMk(); else if (b.dataset.view === 'xmas') renderXmas(); else if (b.dataset.view === 'rf') renderRf(); else render[currentSub()]();
   window.scrollTo(0, 0);
 }));
 document.querySelectorAll('nav.subtabs button').forEach(b => b.addEventListener('click', () => {
@@ -1921,7 +2075,7 @@ function upList(days, opt){
   const out = [], ign = new Set((UP.ignore || []).map(x => x.id));
   const reps = detectRepeats().filter(r => !ign.has('k|' + r.kind + '|' + r.key) && !upHandCovers(r));
   const repKeys = new Set(reps.filter(r => r.kind !== 'monthly' && r.kind !== 'yearly').flatMap(r => r.keys));   // a weekly, two-week, or three-month pattern replaces the monthly guess
-  for (const b of detectBills()) if (!repKeys.has(normDesc(b.desc)) && !ign.has('r|' + normDesc(b.desc) + '|' + b.cat)) for (let mo = 0; mo < 3; mo++){   // Version 31: every monthly occurrence inside the window, now that it can reach into the next month
+  for (const b of detectBills()) if (!repKeys.has(normDesc(b.desc)) && !ign.has('r|' + normDesc(b.desc) + '|' + b.cat)) for (let mo = 0; mo < (days > 45 ? 5 : 3); mo++){   // Version 31: every monthly occurrence inside the window, now that it can reach into the next month
     const nx = new Date(b.next.getFullYear(), b.next.getMonth() + mo, Math.min(b.day, 28));
     const key = 'r|' + normDesc(b.desc) + '|' + b.cat + '|' + ym(upISO(nx)), o = UP.overrides[key], md = UP.dates[key], date = md ? upDay(md) : nx;
     if (date < grace || date > end) continue;
@@ -2066,10 +2220,10 @@ function detectIncome(){
       const step = kind === 'weekly' ? 7 : 14; let best = 0, bestN = -1;          // the usual position in the cycle, so a late or early posting does not shift future dates
       for (let r = 0; r < step; r++){ let n = 0; for (const d of dates){ const x = ((dayN(d) - r) % step + step) % step, off = Math.min(x, step - x); n += off === 0 ? 10 : (off <= 2 ? 3 - off : 0); } if (n > bestN){ best = r; bestN = n; } }
       let d = dayN(t0); while (((d - best) % step + step) % step) d++;
-      for (let i = 0; i < 8; i++){ const dt = new Date((d + i * step) * 864e5); const local = new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()); if (local >= floor) next.push(local); }
+      for (let i = 0; i < 14; i++){ const dt = new Date((d + i * step) * 864e5); const local = new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()); if (local >= floor) next.push(local); }
     } else {
       const days = kind === 'monthly' ? [Math.round(median(doms))] : cl.map(Math.round);
-      for (let m = 0; m < 3; m++) for (const dd of days){ const y = t0.getFullYear(), mo = t0.getMonth() + m, dim = new Date(y, mo + 1, 0).getDate(), d = new Date(y, mo, Math.min(dd >= 30 ? dim : dd, dim)); if (d >= floor) next.push(d); }
+      for (let m = 0; m < 4; m++) for (const dd of days){ const y = t0.getFullYear(), mo = t0.getMonth() + m, dim = new Date(y, mo + 1, 0).getDate(), d = new Date(y, mo, Math.min(dd >= 30 ? dim : dd, dim)); if (d >= floor) next.push(d); }
     }
     out.push({ desc:g.desc, cat:g.cat, acct:tx[tx.length - 1].account, kind, amt, last:tx[tx.length - 1].date, next:next.sort((a, b) => a - b) });
   }
@@ -2203,6 +2357,8 @@ function upSharedStart(){
 const upPaidRow = r => `<tr class="uppaid"><td class="up-dcell"><span class="up-wd">${r.date.toLocaleDateString('en-US', { weekday:'short' })}</span>${fmtDate(upISO(r.date))}</td><td class="wrap">${esc(r.label || r.desc)}${r.account ? `<br><span class="note">${esc(r.account)}</span>` : ''}</td>`
   + `<td class="n">${r.typical !== null && r.typical !== undefined ? money(r.typical, true) : ''}</td><td class="n"><b>${money(r.amt, true)}</b></td><td class="n up-bal"><span class="note">Paid, not counted</span></td><td>${esc(r.cat)}</td>`
   + `<td><span class="tag ok">Paid${r.paidTx && r.paidTx.date ? ' ' + fmtDate(r.paidTx.date) : ''}</span>${r.pattern ? `<br><span class="note">${esc(r.pattern)}</span>` : ''}</td><td></td></tr>`;
+/* Version 64: one row builder for Coming up on Home and for the Review and forecast tab, so both edit the same data the same way */
+function upRowHtml(r, b, start){ return r.paidTx ? upPaidRow(r) : `<tr class="${r.inc ? 'upinc' : ''}${r.changed || r.moved ? ' upchg' : ''}${r.source !== 'Recurring' ? ' upadd' : ''}${r.past ? ' uppast' : ''}"><td class="up-dcell"><span class="up-wd">${r.date.toLocaleDateString('en-US', { weekday:'short' })}${r.alt ? ' or ' + new Date(r.date.getTime() + 864e5).toLocaleDateString('en-US', { weekday:'short' }) : ''}</span><input class="up-date${r.moved ? ' set' : ''}" type="date" data-upd="${esc(r.key)}" value="${upISO(r.date)}" aria-label="Date for ${esc(r.desc)}">${r.moved ? `<br><span class="note">Moved from ${upFmt(r.orig)}</span>` : ''}${r.past ? '<br><span class="tag bad">Date passed</span>' : ''}</td><td class="wrap"><input class="t up-desc${r.named ? ' set' : ''}" data-upn="${esc(r.key)}" value="${esc(r.label || r.desc)}" aria-label="Item" title="Change the name of this item">${r.account ? `<br><span class="note">${esc(r.account)}</span>` : ''}</td><td class="n">${r.typical !== null ? (r.inc ? '+' : '') + money(r.typical, true) : ''}</td><td class="n"><input class="up-amt${r.changed ? ' set' : ''}" type="number" step="0.01" inputmode="decimal" data-upk="${esc(r.key)}" value="${r.changed || r.source !== 'Recurring' ? (+r.amt).toFixed(2) : ''}" placeholder="${(+r.amt).toFixed(2)}" aria-label="Amount for ${esc(r.desc)}"></td><td class="n up-bal">${start === null ? '' : b.counts ? `<b class="${b.v < 0 ? 'neg' : ''}">${money(b.v, true)}</b>` : `<span class="muted">${money(b.v, true)}</span><br><span class="note">${r.account ? 'Other account, not counted' : 'No account chosen, not counted'}</span>`}</td><td>${r.inc ? '<span class="tag ok">Income</span> ' : ''}${esc(r.cat)}</td><td>${r.source === 'Recurring' ? (r.inc ? (r.rule ? esc(r.rule) + '<br>' : '') + 'Last received ' : (r.pattern ? esc(r.pattern) + '<br>' : '') + 'Last paid ') + fmtDate(r.last) : '<span class="tag">Added by you</span>' + (r.repeat ? `<br><span class="note">${upRepLabel(r)}</span>` : '')}</td><td>${r.repeat && (r.changed || r.moved || (UP.names || {})[r.key]) ? `<button class="btn sec small" type="button" data-upreset="${esc(r.key)}">Undo changes</button> ` : ''}${r.id ? `<button class="btn sec small" type="button" data-updel="${r.id}"${r.repeat ? ' data-upweekly="1"' : ''}>${r.repeat ? 'Stop repeating' : 'Remove'}</button>` : (r.changed || r.moved || (UP.names || {})[r.key] ? `<button class="btn sec small" type="button" data-upreset="${esc(r.key)}">Undo changes</button> ` : '') + (!r.inc && r.source === 'Recurring' ? `<button class="btn sec small" type="button" data-upnot="${esc(upSeries(r.key))}" data-updesc="${esc(r.desc)}">Not recurring</button>` : '')}</td></tr>`; }
 function renderUpcoming(){
   const all = upList(UP_DAYS, { paid:true }), rows = all, start = upSharedStart(); let run = start, low = null;   // paid rows (Version 53) show but never count
   const bal = rows.map(r => { const counts = start !== null && r.account === UP_SHARED && !r.paidTx; if (counts){ run = Math.round((run + (r.inc ? r.amt : -r.amt)) * 100) / 100; if (low === null || run < low.v) low = { v:run, d:r.date }; } return { v:run, counts }; });
@@ -2211,7 +2367,7 @@ function renderUpcoming(){
   $('upSum').innerHTML = rows.length ? `<b class="pos">${money(itot, true)}</b> of income expected (${incs.length} deposit${incs.length === 1 ? '' : 's'}) and <b>${money(total, true)}</b> of bills (${bills.length} payment${bills.length === 1 ? '' : 's'}), for a net of <b class="${itot - total >= 0 ? 'pos' : 'neg'}">${itot - total >= 0 ? '+' : '−'}${money(Math.abs(itot - total), true)}</b>${nAdded ? `; ${nAdded} added by you` : ''}${nChanged ? `; ${nChanged} with an amount you changed` : ''}${nMoved ? `; ${nMoved} with a date you changed` : ''}${nPaid ? `; ${nPaid} already paid, shown in green and not counted` : ''}.` + shSent : `Nothing expected in the next ${UP_DAYS} days.` + shSent;
   let ms = $('upMissed'); if (!ms){ ms = document.createElement('div'); ms.id = 'upMissed'; $('upInsert').parentElement.insertAdjacentElement('afterend', ms); }
   ms.innerHTML = UP_MISSED.length ? `<div class="up-missed"><b>Expected in the last week but not recorded yet.</b> Record it if it was paid, or mark it Not needed.` + UP_MISSED.map(r => `<div class="up-miss-row"><span>${upFmt(r.date)} · ${esc(r.label || r.desc)} · ${money(r.amt, true)}${r.account ? ' · ' + esc(r.account) : ''}</span> <span><button class="btn small" type="button" data-uprec="${esc(r.key)}">Record it</button> <button class="btn sec small" type="button" data-updis="${esc(r.key)}">Not needed</button></span></div>`).join('') + `</div>` : '';
-  $('upBody').innerHTML = rows.length ? (start === null ? '' : `<tr class="tot"><td></td><td>${UP_SHARED} today</td><td></td><td></td><td class="n">${money(start, true)}</td><td></td><td></td><td></td></tr>`) + rows.map((r, ri) => r.paidTx ? upPaidRow(r) : `<tr class="${r.inc ? 'upinc' : ''}${r.changed || r.moved ? ' upchg' : ''}${r.source !== 'Recurring' ? ' upadd' : ''}${r.past ? ' uppast' : ''}"><td class="up-dcell"><span class="up-wd">${r.date.toLocaleDateString('en-US', { weekday:'short' })}${r.alt ? ' or ' + new Date(r.date.getTime() + 864e5).toLocaleDateString('en-US', { weekday:'short' }) : ''}</span><input class="up-date${r.moved ? ' set' : ''}" type="date" data-upd="${esc(r.key)}" value="${upISO(r.date)}" aria-label="Date for ${esc(r.desc)}">${r.moved ? `<br><span class="note">Moved from ${upFmt(r.orig)}</span>` : ''}${r.past ? '<br><span class="tag bad">Date passed</span>' : ''}</td><td class="wrap"><input class="t up-desc${r.named ? ' set' : ''}" data-upn="${esc(r.key)}" value="${esc(r.label || r.desc)}" aria-label="Item" title="Change the name of this item">${r.account ? `<br><span class="note">${esc(r.account)}</span>` : ''}</td><td class="n">${r.typical !== null ? (r.inc ? '+' : '') + money(r.typical, true) : ''}</td><td class="n"><input class="up-amt${r.changed ? ' set' : ''}" type="number" step="0.01" inputmode="decimal" data-upk="${esc(r.key)}" value="${r.changed || r.source !== 'Recurring' ? (+r.amt).toFixed(2) : ''}" placeholder="${(+r.amt).toFixed(2)}" aria-label="Amount for ${esc(r.desc)}"></td><td class="n up-bal">${start === null ? '' : bal[ri].counts ? `<b class="${bal[ri].v < 0 ? 'neg' : ''}">${money(bal[ri].v, true)}</b>` : `<span class="muted">${money(bal[ri].v, true)}</span><br><span class="note">${r.account ? 'Other account, not counted' : 'No account chosen, not counted'}</span>`}</td><td>${r.inc ? '<span class="tag ok">Income</span> ' : ''}${esc(r.cat)}</td><td>${r.source === 'Recurring' ? (r.inc ? (r.rule ? esc(r.rule) + '<br>' : '') + 'Last received ' : (r.pattern ? esc(r.pattern) + '<br>' : '') + 'Last paid ') + fmtDate(r.last) : '<span class="tag">Added by you</span>' + (r.repeat ? `<br><span class="note">${upRepLabel(r)}</span>` : '')}</td><td>${r.repeat && (r.changed || r.moved || (UP.names || {})[r.key]) ? `<button class="btn sec small" type="button" data-upreset="${esc(r.key)}">Undo changes</button> ` : ''}${r.id ? `<button class="btn sec small" type="button" data-updel="${r.id}"${r.repeat ? ' data-upweekly="1"' : ''}>${r.repeat ? 'Stop repeating' : 'Remove'}</button>` : (r.changed || r.moved || (UP.names || {})[r.key] ? `<button class="btn sec small" type="button" data-upreset="${esc(r.key)}">Undo changes</button> ` : '') + (!r.inc && r.source === 'Recurring' ? `<button class="btn sec small" type="button" data-upnot="${esc(upSeries(r.key))}" data-updesc="${esc(r.desc)}">Not recurring</button>` : '')}</td></tr>`).join('')
+  $('upBody').innerHTML = rows.length ? (start === null ? '' : `<tr class="tot"><td></td><td>${UP_SHARED} today</td><td></td><td></td><td class="n">${money(start, true)}</td><td></td><td></td><td></td></tr>`) + rows.map((r, ri) => upRowHtml(r, bal[ri], start)).join('')
     + `<tr class="tot"><td></td><td>Income expected</td><td></td><td class="n pos">+${money(itot, true)}</td><td></td><td></td><td></td><td></td></tr>`
     + `<tr class="tot"><td></td><td>Bills expected</td><td></td><td class="n">${money(total, true)}</td><td></td><td></td><td></td><td></td></tr>`
     + `<tr class="tot"><td></td><td>Net for the ${UP_DAYS} days</td><td></td><td class="n ${itot - total >= 0 ? 'pos' : 'neg'}">${itot - total >= 0 ? '+' : '−'}${money(Math.abs(itot - total), true)}</td><td></td><td></td><td></td><td></td></tr>`
@@ -2226,12 +2382,13 @@ function renderUpcoming(){
   const keepC = $('upCat').value; $('upCat').innerHTML = opts(cats, 'Choose a category'); if (cats.includes(keepC)) $('upCat').value = keepC;
   const keepA = $('upAcct').value; $('upAcct').innerHTML = opts(S.config.accounts.map(a => a.name), 'Any account (optional)'); $('upAcct').value = keepA;
   if (!$('upDate').value) $('upDate').value = upISO(new Date(Date.now() + 7 * 864e5));
+  if (typeof renderRf === 'function' && currentView() === 'rf') renderRf();   // Version 64
 }
 document.addEventListener('change', e => {
   const dt = e.target.closest('[data-upd]');
   if (dt){ const key = dt.dataset.upd, v = dt.value;
     if (key.startsWith('m|')){ const it = UP.items.find(x => 'm|' + x.id === key); if (!it || !v){ renderUpcoming(); return; } it.date = v; }
-    else { const r = upList(60).find(x => x.key === key) || upList(UP_DAYS).find(x => x.key === key);
+    else { const r = upList(90).find(x => x.key === key) || upList(UP_DAYS).find(x => x.key === key);
       const sid = upSeries(key), wk = /^k\|(weekly|biweekly)\|/.test(key);
       if (wk && v && r && upDay(v).getDay() !== r.orig.getDay()){   // Version 55
         const wdN = upDay(v).toLocaleDateString('en-US', { weekday:'long' });
@@ -2239,10 +2396,10 @@ document.addEventListener('change', e => {
           upSave(); renderUpcoming(); if (!$('tab-bills').classList.contains('hidden')) render.bills(); toast(`${r.desc} is now expected every ${wdN}`); return; } }
       if (!v || (r && upISO(r.orig) === v)) delete UP.dates[key]; else UP.dates[key] = v; }
     upSave(); renderUpcoming(); if (!$('tab-bills').classList.contains('hidden')) render.bills();
-    const far = v && upDay(v) > new Date(Date.now() + UP_DAYS * 864e5); toast(far ? `Date saved; it leaves this list until it is ${UP_DAYS} days away` : 'Date saved'); return; }
+    const far = v && currentView() === 'home' && upDay(v) > new Date(Date.now() + UP_DAYS * 864e5); toast(far ? `Date saved; it leaves this list until it is ${UP_DAYS} days away` : 'Date saved'); return; }
   const nm = e.target.closest('[data-upn]');
   if (nm){   // Version 58: rename one date, or every date of a repeating item
-    const key = nm.dataset.upn, v = nm.value.trim().replace(/\s+/g, ' '), r = [...upList(60, { paid:true }), ...UP_MISSED].find(x => x.key === key); if (!r) return;
+    const key = nm.dataset.upn, v = nm.value.trim().replace(/\s+/g, ' '), r = [...upList(90, { paid:true }), ...UP_MISSED].find(x => x.key === key); if (!r) return;
     const old = r.label || r.desc, it = r.id ? UP.items.find(x => x.id === r.id) : null;
     if (v === old) return;
     if (!v){ delete UP.names[key]; delete UP.snames[r.sid]; upSave(); renderUpcoming(); toast('Name set back'); return; }
@@ -2265,6 +2422,7 @@ document.addEventListener('click', e => {
   const rc = e.target.closest('[data-uprec]'), ds = e.target.closest('[data-updis]');
   if (ds){ UP.dismissed = [...new Set([...(UP.dismissed || []), ds.dataset.updis])]; upSave(); renderUpcoming(); toast('Removed from the reminder'); }
   if (rc){ const r = UP_MISSED.find(x => x.key === rc.dataset.uprec); if (r){   // fill the Add a transaction form on Home with what was expected
+    if (currentView() !== 'home') document.querySelector('nav.views button[data-view=home]').click();   // Version 64: from the Review and forecast tab
     $('fDate').value = upISO(r.date); $('fDesc').value = r.desc; $('fAmt').value = (+r.amt).toFixed(2); if (r.account && [...$('fAcct').options].some(o => o.value === r.account)) $('fAcct').value = r.account;
     $('fDesc').dispatchEvent(new Event('input', { bubbles:true })); if (r.cat && [...$('fCat').options].some(o => o.value === r.cat)) $('fCat').value = r.cat;
     $('txForm').scrollIntoView({ behavior:'smooth', block:'start' }); setTimeout(() => $('fAmt').focus(), 300); toast('Check the amount and date, then Save'); } }
@@ -3047,6 +3205,7 @@ async function migrations(){
   try { await v55days(); } catch (e) { console.error('Version 55 days', e); }
   try { await v59fix(); } catch (e) { console.error('Version 59 fixes', e); }
   try { await v61skate(); } catch (e) { console.error('Version 61 ice skating', e); }
+  try { await v64cats(); } catch (e) { console.error('Version 64 unused categories', e); }
   /* Version 41, one time: the weekly Friday Walmart trip in Coming up (part5l). */
   try { await walmartWeekly(); } catch (e) { console.error('Walmart weekly', e); }
   setTimeout(showNotices, 900);
@@ -5436,6 +5595,267 @@ async function v61skate(){
   F.v61skate = { on:todayISO() }; try { await setDoc(ref('meta','config'), S.config); } catch (e) {}
 }
 window.__v61 = { v61skate };
+
+/* ================= Version 64 (Karl, December 18, 2026) =================
+   1. Unused categories. A category is unused when no transaction is in it, no budget amount is set for it in any year, nothing in Coming up uses it,
+      no pay raise uses it, and it is not built into the app. A one-time step at sign-in (flag v64cats) removes every unused category and the rules
+      that point to it, and keeps what it removed in config.removedCats so the Categories tab can bring them back. Categories with a budget but no
+      transactions are kept and named in the sign-in notice. The Categories tab shows any category that becomes unused later, with a Remove button.
+   2. The Review and forecast tab. The last two weeks, for any choice of accounts, split into what was in Coming up, what was within its category's
+      budget for the month, and what was not planned (no budget that month, or the part over the budget). Then Checking - PNC Shared for the next
+      twelve weeks from Coming up alone, with the lowest projected balance in the next four and the next twelve weeks, less a cushion Karl sets, as the
+      money free to save or spend. The next four weeks are shown item by item and the eight after them a week to a line. Every row uses the Coming up
+      row builder (upRowHtml), so a change made here is a change to Coming up on Home. */
+
+/* ---------- 1. unused categories ---------- */
+function catUnused(){
+  const used = new Set(); for (const t of S.tx){ const c = catUsed(t); if (c) used.add(c); if (t.cat) used.add(t.cat); }
+  const budgeted = new Set(S.budget.rows.filter(r => (r.m || []).some(v => +v)).map(r => r.cat));
+  const inUp = new Set((UP.items || []).map(it => it.cat).filter(Boolean)), inRaise = new Set((S.config.raises || []).map(r => r.cat));
+  const remove = [], keptBudget = [];
+  for (const c of S.config.categories){
+    if (CT_CORE.has(c.name) || used.has(c.name) || inUp.has(c.name) || inRaise.has(c.name)) continue;
+    if (budgeted.has(c.name)) keptBudget.push(c.name); else remove.push(c.name);
+  }
+  return { remove, keptBudget };
+}
+async function catPrune(names){
+  if (!names.length) return 0;
+  const set = new Set(names), prev = S.config.removedCats || { cats:[], rules:[], budget:[] };
+  const cats = S.config.categories.filter(c => set.has(c.name)), rules = S.config.rules.filter(r => set.has(r.cat)), budget = S.budget.rows.filter(r => set.has(r.cat));
+  S.config.categories = S.config.categories.filter(c => !set.has(c.name));
+  S.config.rules = S.config.rules.filter(r => !set.has(r.cat));
+  S.budget.rows = S.budget.rows.filter(r => !set.has(r.cat));
+  S.config.removedCats = { on:todayISO(), cats:[...prev.cats.filter(c => !set.has(c.name)), ...cats], rules:[...prev.rules, ...rules], budget:[...prev.budget, ...budget] };
+  await setDoc(ref('meta','config'), S.config); await setDoc(ref('meta','budget'), { rows:S.budget.rows });
+  return cats.length;
+}
+async function catRestore(){
+  const R = S.config.removedCats; if (!R) return 0;
+  const have = new Set(S.config.categories.map(c => c.name)), back = R.cats.filter(c => !have.has(c.name));
+  S.config.categories.push(...back);
+  const names = new Set(back.map(c => c.name));
+  S.config.rules.push(...R.rules.filter(r => names.has(r.cat)));
+  S.budget.rows.push(...R.budget.filter(r => names.has(r.cat) && !S.budget.rows.some(x => x.cat === r.cat && +x.year === +r.year)));
+  delete S.config.removedCats;
+  await setDoc(ref('meta','config'), S.config); await setDoc(ref('meta','budget'), { rows:S.budget.rows });
+  return back.length;
+}
+async function v64cats(){
+  const F = S.config.flags = S.config.flags || {};
+  if (F.v64cats || !S.tx.length) return;
+  const { remove, keptBudget } = catUnused();
+  const n = await catPrune(remove);
+  F.v64cats = { on:todayISO(), removed:remove.length }; try { await setDoc(ref('meta','config'), S.config); } catch (e) {}
+  if (typeof fillSelects === 'function') fillSelects();
+  NOTICES.push(n ? `<b>Removed ${n} unused categor${n === 1 ? 'y' : 'ies'}</b> with no transactions and no budget: ${remove.map(esc).join('; ')}.${keptBudget.length ? ` Kept because they have a budget: ${keptBudget.map(esc).join('; ')}.` : ''} You can bring them back on the Categories tab.`
+    : `<b>Every category is in use.</b>${keptBudget.length ? ` These have a budget but no transactions yet, so they were kept: ${keptBudget.map(esc).join('; ')}.` : ''}`);
+}
+function ctUnusedRender(){
+  const box = $('ctUnused'); if (!box) return;
+  const { remove, keptBudget } = catUnused(), R = S.config.removedCats;
+  let h = '';
+  if (remove.length) h += `<div class="panel ct-unused"><b>${remove.length} unused categor${remove.length === 1 ? 'y' : 'ies'}:</b> ${remove.map(esc).join('; ')}. ${remove.length === 1 ? 'It has' : 'They have'} no transactions and no budget, and nothing in Coming up uses ${remove.length === 1 ? 'it' : 'them'}. <button class="btn sec small" type="button" id="ctPrune">Remove ${remove.length === 1 ? 'it' : 'them'}</button></div>`;
+  if (R && R.cats.length) h += `<div class="panel ct-unused"><b>Removed${R.on ? ' on ' + fmtDate(R.on) : ''}:</b> ${R.cats.map(c => esc(c.name)).join('; ')}. <button class="btn sec small" type="button" id="ctRestore">Bring them back</button></div>`;
+  if (keptBudget.length) h += `<p class="note">Budgeted but no transactions yet: ${keptBudget.map(esc).join('; ')}.</p>`;
+  box.innerHTML = h;
+}
+document.addEventListener('click', async e => {
+  if (e.target.closest('#ctPrune')){ const { remove } = catUnused(); if (!remove.length) return;
+    if (!confirm(`Remove ${remove.join(', ')}? No transactions or budget amounts are affected, and you can bring ${remove.length === 1 ? 'it' : 'them'} back.`)) return;
+    const n = await catPrune(remove); toast(`Removed ${n} categor${n === 1 ? 'y' : 'ies'}`); renderAll(); }
+  if (e.target.closest('#ctRestore')){ const n = await catRestore(); toast(`Brought back ${n} categor${n === 1 ? 'y' : 'ies'}`); renderAll(); }
+});
+{ const _rc = render.cats; render.cats = () => { _rc(); ctUnusedRender(); }; }
+
+/* ---------- 2. the Review and forecast tab ---------- */
+const RF_WEEKS_NEAR = 4, RF_WEEKS = 12, RFW_OPEN = new Set(); let RV_PICK_OPEN = false;
+let RV_ACCTS = null; try { const v = JSON.parse(localStorage.getItem('rvAccts') || 'null'); if (Array.isArray(v)) RV_ACCTS = new Set(v); } catch (e) { RV_ACCTS = null; }
+const rfAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const rfShort = d => d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+const rfMonthName = iso => new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month:'long' });
+function rfSharedAt(iso){   // Checking - PNC Shared at the end of a day, built like upSharedStart
+  const a = acctInfo(UP_SHARED); if (!a) return null; let b = +a.openBal || 0;
+  for (const t of S.tx){ if (t.date > iso || (a.openDate && t.date <= a.openDate)) continue;
+    const ty = typeOf(catUsed(t));
+    if (t.account === UP_SHARED) b += ty === 'Adjustment' ? t.amount : (ty === 'Income' ? t.amount : -t.amount);
+    if (ty === 'Transfer' && toUsed(t) === UP_SHARED) b += t.amount; }
+  return Math.round(b * 100) / 100;
+}
+/* Which transactions Coming up expected: a recurring monthly bill, a learned repeating payment, or an item added by hand (not marked Not recurring) */
+function rvPlannedBy(){
+  const ign = new Set((UP.ignore || []).map(x => x.id));
+  const bills = detectBills().filter(b => !ign.has('r|' + normDesc(b.desc) + '|' + b.cat));
+  const reps = detectRepeats().filter(r => !ign.has('k|' + r.kind + '|' + r.key));
+  return t => {
+    const k = normDesc(t.desc), c = catUsed(t);
+    if (bills.some(b => b.cat === c && (normDesc(b.desc) === k || upShare(t.desc, b.desc)))) return 'Recurring bill';   // a shared distinctive word also counts, since bank wording drifts month to month
+    const r = reps.find(r => (r.keys || []).includes(k) || (r.cat === c && upShare(t.desc, r.desc))); if (r) return r.pattern || 'Repeating payment';
+    for (const it of UP.items || []){
+      if (it.type === 'income') continue;
+      if (it.repeat){ if (it.date <= t.date && ((it.cat && it.cat === c) || normDesc(it.desc) === k || upShare(t.desc, it.desc))) return 'Added: ' + it.desc; }
+      else if (Math.abs((upDay(t.date) - upDay(it.date)) / 864e5) <= 3 && (normDesc(it.desc) === k || (it.cat && it.cat === c && rpNear(t.amount, +it.amount, 0.05)) || upShare(t.desc, it.desc))) return 'Added: ' + it.desc;
+    }
+    return '';
+  };
+}
+/* Every spending transaction of the last two weeks, split into in Coming up, within budget, and not planned. Budgets are for the whole household, so
+   what is left in a category's budget is worked out from every account in date order through the month, whatever accounts are being looked at. */
+function rvAnalyze(from, to){
+  const spendT = t => { const ty = typeOf(catUsed(t)); return ty === 'Expense' || ty === 'Savings'; };
+  const months = new Set([ym(from), ym(to)]), by = rvPlannedBy(), used = {}, out = [];
+  const list = S.tx.filter(t => months.has(ym(t.date)) && t.date <= to && spendT(t)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.created || 0) - (b.created || 0));
+  for (const t of list){
+    const c = catUsed(t), m = ym(t.date), key = c + '|' + m, before = used[key] || 0, B = budgetFor(c, +m.slice(0, 4), +m.slice(5, 7) - 1);
+    used[key] = before + t.amount;
+    if (t.date < from) continue;
+    const plan = by(t); let up = 0, within = 0, over = 0, why = '';
+    if (plan) up = t.amount;
+    else if (t.amount < 0) within = t.amount;
+    else { within = Math.max(0, Math.min(t.amount, B - before)); over = Math.round((t.amount - within) * 100) / 100;
+      if (over > 0) why = B > 0 ? `Over the ${money(B, true)} ${rfMonthName(t.date)} budget for ${c}` : `No ${rfMonthName(t.date)} budget for ${c}`; }
+    out.push({ t, c, plan, up, within, over, why });
+  }
+  return { rows:out, used };
+}
+function rvAcctOk(t){ return !RV_ACCTS || RV_ACCTS.has(t.account) || (toUsed(t) && RV_ACCTS.has(toUsed(t))); }
+function renderReview(){
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), fromD = rfAdd(t0, -13), from = upISO(fromD), to = upISO(t0);
+  $('rvRange').textContent = `${rfShort(fromD)} through today, ${rfShort(t0)}.`;
+  const names = S.config.accounts.map(a => a.name);
+  if (RV_ACCTS) for (const n of [...RV_ACCTS]) if (!names.includes(n)) RV_ACCTS.delete(n);
+  if (RV_ACCTS && !RV_ACCTS.size) RV_ACCTS = null;
+  const onlyShared = RV_ACCTS && RV_ACCTS.size === 1 && RV_ACCTS.has(UP_SHARED);
+  $('rvFilter').innerHTML = `<button type="button" class="btn small ${!RV_ACCTS ? '' : 'sec'}" data-rva="all">All accounts</button><button type="button" class="btn small ${onlyShared ? '' : 'sec'}" data-rva="shared">PNC Shared only</button>`
+    + `<details class="rv-pick"${RV_PICK_OPEN ? ' open' : ''}><summary>${!RV_ACCTS ? 'Choose accounts' : `${RV_ACCTS.size} account${RV_ACCTS.size === 1 ? '' : 's'}: ${[...RV_ACCTS].map(esc).join('; ')}`}</summary><div class="rv-chips">`
+    + names.map(n => `<label class="rv-chip${!RV_ACCTS || RV_ACCTS.has(n) ? ' on' : ''}"><input type="checkbox" data-rvacct="${esc(n)}"${!RV_ACCTS || RV_ACCTS.has(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('') + '</div></details>';
+  const A = rvAnalyze(from, to), rows = A.rows.filter(x => rvAcctOk(x.t));
+  const sum = f => Math.round(rows.reduce((s, x) => s + f(x), 0) * 100) / 100;
+  const tot = sum(x => x.t.amount), up = sum(x => x.up), within = sum(x => x.within), over = sum(x => x.over);
+  const inc = S.tx.filter(t => t.date >= from && t.date <= to && typeOf(catUsed(t)) === 'Income' && rvAcctOk(t)).sort((a, b) => a.date < b.date ? 1 : -1), incTot = inc.reduce((s, t) => s + t.amount, 0);
+  const kk = (v, l, c) => `<div class="kpi"><b class="${c || ''}">${v}</b><span>${l}</span></div>`;
+  $('rvKpis').className = 'rv-kpis'; $('rvKpis').innerHTML = kk(money(tot, true), 'Spent') + kk(money(up, true), 'In Coming up') + kk(money(within, true), 'Within budget') + kk(money(over, true), 'Not planned', over > 0 ? 'neg' : 'pos') + kk(money(incTot, true), 'Income received', 'pos');
+  /* PNC Shared over the two weeks, always shown: it is the account the meeting is about */
+  const b0 = rfSharedAt(upISO(rfAdd(fromD, -1))), b1 = rfSharedAt(to);
+  if (b0 === null){ $('rvShared').innerHTML = ''; }
+  else {
+    let pin = 0, pout = 0;
+    for (const t of S.tx){ if (t.date < from || t.date > to) continue; const ty = typeOf(catUsed(t)), a = acctInfo(UP_SHARED); if (a.openDate && t.date <= a.openDate) continue;
+      if (t.account === UP_SHARED){ const d = ty === 'Adjustment' ? t.amount : (ty === 'Income' ? t.amount : -t.amount); if (d >= 0) pin += d; else pout -= d; }
+      if (ty === 'Transfer' && toUsed(t) === UP_SHARED) pin += t.amount; }
+    $('rvShared').innerHTML = `<div class="rv-shared"><b>${esc(UP_SHARED)}</b><span>${money(b0, true)} on ${rfShort(rfAdd(fromD, -1))}</span><span class="pos">+${money(pin, true)} in</span><span>−${money(pout, true)} out</span><span>${money(b1, true)} today <b class="${b1 - b0 >= 0 ? 'pos' : 'neg'}">(${b1 - b0 >= 0 ? '+' : '−'}${money(Math.abs(b1 - b0), true)})</b></span></div>`;
+  }
+  upList(UP_DAYS);   // refreshes UP_MISSED
+  $('rvMissed').innerHTML = UP_MISSED.length ? `<div class="up-missed"><b>Expected in the last week but not recorded yet.</b> Record it if it was paid, or mark it Not needed.` + UP_MISSED.map(r => `<div class="up-miss-row"><span>${upFmt(r.date)} · ${esc(r.label || r.desc)} · ${money(r.amt, true)}${r.account ? ' · ' + esc(r.account) : ''}</span> <span><button class="btn small" type="button" data-uprec="${esc(r.key)}">Record it</button> <button class="btn sec small" type="button" data-updis="${esc(r.key)}">Not needed</button></span></div>`).join('') + '</div>' : '';
+  const line = (x, amtHtml, last) => `<tr><td>${fmtDate(x.t.date)}</td><td>${esc(x.t.account)}</td><td class="wrap">${esc(x.t.desc)}</td><td>${esc(x.c)}</td><td class="n">${amtHtml}</td>${last}</tr>`;
+  const un = rows.filter(x => x.over > 0).sort((a, b) => b.over - a.over);
+  $('rvUnBody').innerHTML = un.length ? un.map(x => line(x, `<b class="neg">${money(x.over, true)}</b>`, `<td class="n">${x.over < x.t.amount ? money(x.t.amount, true) : ''}</td><td class="wrap">${esc(x.why)}</td>`)).join('')
+    + `<tr class="tot"><td colspan="4">Not planned, total</td><td class="n"><b class="neg">${money(over, true)}</b></td><td></td><td></td></tr>`
+    : '<tr><td colspan="7" class="muted">Nothing. Every purchase in these two weeks was in Coming up or within its budget.</td></tr>';
+  /* by category */
+  const cats = {}; for (const x of rows){ const o = cats[x.c] || (cats[x.c] = { up:0, within:0, over:0, tot:0 }); o.up += x.up; o.within += x.within; o.over += x.over; o.tot += x.t.amount; }
+  const mk = ym(to), Y = +mk.slice(0, 4), M = +mk.slice(5, 7) - 1;
+  const cl = Object.entries(cats).sort((a, b) => b[1].over - a[1].over || b[1].tot - a[1].tot);
+  $('rvCatBody').innerHTML = cl.length ? cl.map(([c, o]) => { const B = budgetFor(c, Y, M), sp = A.used[c + '|' + mk] || 0, left = B - sp;
+    return `<tr><td>${esc(c)}</td><td class="n">${o.up ? money(o.up, true) : ''}</td><td class="n">${o.within ? money(o.within, true) : ''}</td><td class="n">${o.over ? `<b class="neg">${money(o.over, true)}</b>` : ''}</td><td class="n">${money(o.tot, true)}</td><td class="n">${B ? money(B, true) : '<span class="muted">None</span>'}</td><td class="n">${B ? `<span class="${left < 0 ? 'neg' : ''}">${money(left, true)}</span>` : ''}</td></tr>`; }).join('')
+    + `<tr class="tot"><td>Total</td><td class="n">${money(up, true)}</td><td class="n">${money(within, true)}</td><td class="n">${money(over, true)}</td><td class="n">${money(tot, true)}</td><td></td><td></td></tr>`
+    : '<tr><td colspan="7" class="muted">No spending in these two weeks for the accounts chosen.</td></tr>';
+  const pl = rows.filter(x => x.up || x.within).sort((a, b) => a.t.date < b.t.date ? 1 : -1);
+  $('rvPlanSum').textContent = `Everything that was planned: ${pl.length} transaction${pl.length === 1 ? '' : 's'}, ${money(up + within, true)}`;
+  $('rvPlanBody').innerHTML = pl.map(x => line(x, money(x.up || x.within, true), `<td class="wrap">${x.plan ? '<span class="tag ok">In Coming up</span> ' + esc(x.plan) : (x.t.amount < 0 ? '<span class="tag">Return</span>' : `<span class="tag">Within budget</span>${x.over ? ' ' + money(x.within, true) + ' of ' + money(x.t.amount, true) : ''}`)}</td>`)).join('') || '<tr><td colspan="6" class="muted">Nothing.</td></tr>';
+  $('rvIncSum').textContent = `Income received: ${inc.length} deposit${inc.length === 1 ? '' : 's'}, ${money(incTot, true)}`;
+  $('rvIncBody').innerHTML = inc.map(t => `<tr><td>${fmtDate(t.date)}</td><td>${esc(t.account)}</td><td class="wrap">${esc(t.desc)}</td><td>${esc(catUsed(t))}</td><td class="n pos">+${money(t.amount, true)}</td><td></td></tr>`).join('') || '<tr><td colspan="6" class="muted">None.</td></tr>';
+}
+/* Twelve weeks of Coming up, with the running PNC Shared balance after each row, a balance for every day, and each week's totals */
+function rfProject(){
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), days = RF_WEEKS * 7;
+  const rows = upList(days - 1, { paid:true }), start = upSharedStart(); let run = start;
+  const bal = rows.map(r => { const counts = start !== null && r.account === UP_SHARED && !r.paidTx; if (counts) run = Math.round((run + (r.inc ? r.amt : -r.amt)) * 100) / 100; return { v:run, counts }; });
+  const daily = []; let k = 0, v = start;
+  for (let d = 0; d < days; d++){ const end = rfAdd(t0, d + 1); while (k < rows.length && rows[k].date < end){ if (bal[k].counts) v = bal[k].v; k++; } daily.push({ d:rfAdd(t0, d), v }); }
+  const lowest = n => { let lo = { v:start, d:t0 }; for (const x of daily.slice(0, n)) if (x.v < lo.v) lo = x; return lo; };
+  const weeks = [];
+  for (let w = 0; w < RF_WEEKS; w++){
+    const a = rfAdd(t0, w * 7), b = rfAdd(t0, w * 7 + 7), idx = rows.map((r, i) => i).filter(i => rows[i].date >= a && rows[i].date < b);
+    const live = idx.filter(i => !rows[i].paidTx), inc = live.filter(i => rows[i].inc).reduce((s, i) => s + rows[i].amt, 0), bills = live.filter(i => !rows[i].inc).reduce((s, i) => s + rows[i].amt, 0);
+    const dd = daily.slice(w * 7, w * 7 + 7), lowW = dd.reduce((lo, x) => x.v < lo.v ? x : lo, dd[0]);
+    weeks.push({ w, a, b:rfAdd(b, -1), idx, inc, bills, end:dd[dd.length - 1].v, low:lowW });
+  }
+  return { t0, rows, bal, start, daily, weeks, low4:lowest(RF_WEEKS_NEAR * 7), low12:lowest(days) };
+}
+function renderRf(){
+  const P = rfProject(), cush = Math.max(0, +(S.config.rfCushion || 0));
+  $('rfDate').textContent = 'For the meeting on ' + P.t0.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' }) + '.';
+  if (document.activeElement !== $('rfCush')) $('rfCush').value = cush || 0;
+  if (P.start === null){ $('rfHero').innerHTML = `<div class="panel">There is no account named ${esc(UP_SHARED)}, so nothing can be projected.</div>`; }
+  else {
+    const card = (lo, label, span) => { const free = Math.round((lo.v - cush) * 100) / 100;
+      return `<div class="rf-free ${free < 0 ? 'short' : ''}"><span class="rf-lbl">${label}</span><b>${free < 0 ? 'Short ' + money(-free, true) : money(free, true)}</b>`
+        + `<span class="rf-sub">${free < 0 ? 'PNC Shared is projected to drop to' : 'Lowest PNC Shared balance,'} <b>${money(lo.v, true)}</b> on ${rfShort(lo.d)}${cush ? `, less the ${money(cush, true)} you keep` : ''}. ${span}</span></div>`; };
+    $('rfHero').innerHTML = card(P.low4, 'Free to save or spend, next 4 weeks', `Through ${rfShort(rfAdd(P.t0, RF_WEEKS_NEAR * 7 - 1))}.`)
+      + card(P.low12, 'Free to save or spend, next 12 weeks', `Through ${rfShort(rfAdd(P.t0, RF_WEEKS * 7 - 1))}.`)
+      + `<div class="rf-free rf-today"><span class="rf-lbl">${esc(UP_SHARED)} today</span><b>${money(P.start, true)}</b><span class="rf-sub">${Math.min(P.low4.v, P.low12.v) < cush ? `The account is projected to fall below ${cush ? money(cush, true) : 'zero'}: move a bill, add a deposit, or set money aside before that date.` : `Spending a free amount keeps the account at or above ${cush ? money(cush, true) : 'zero'} through that time, if Coming up is right.`} Everyday spending not in Coming up is not included.</span></div>`;
+  }
+  renderReview();
+  /* chart: solid for the next four weeks, dashed after */
+  const n4 = RF_WEEKS_NEAR * 7, lab = P.daily.map(x => x.d.toLocaleDateString('en-US', { month:'short', day:'numeric' }));
+  const lowPts = P.daily.map(x => (x.d.getTime() === P.low4.d.getTime() || x.d.getTime() === P.low12.d.getTime()) && P.start !== null ? x.v : null);
+  if (P.start !== null) mkChart('rfChart', { type:'line', data:{ labels:lab, datasets:[
+    { label:'Next 4 weeks', data:P.daily.map((x, i) => i < n4 ? x.v : null), borderColor:css('--ledger'), backgroundColor:css('--ledger'), stepped:true, pointRadius:0, borderWidth:2 },
+    { label:'Weeks 5 to 12', data:P.daily.map((x, i) => i >= n4 - 1 ? x.v : null), borderColor:css('--ledger'), backgroundColor:css('--ledger'), borderDash:[6, 4], stepped:true, pointRadius:0, borderWidth:2 },
+    { label:'Lowest points', data:lowPts, borderColor:css('--out'), backgroundColor:css('--out'), showLine:false, pointRadius:5 },
+    ...(cush ? [{ label:'Amount you keep', data:P.daily.map(() => cush), borderColor:css('--muted'), borderDash:[2, 3], pointRadius:0, borderWidth:1 }] : []) ] },
+    options:Object.assign(lineOpts(), { animation:false, spanGaps:false, scales:{ x:{ ticks:{ maxTicksLimit:12 }, grid:{ display:false } }, y:{ ticks:{ callback:v => money(v) }, grid:{ color:css('--rule') } } } }) });
+  /* the next four weeks, item by item */
+  const wkHead = w => `<tr class="rf-wkh"><td colspan="8"><span class="rf-wkt"><b>Week ${w.w + 1}</b> · ${rfShort(w.a)} to ${rfShort(w.b)} · income <span class="pos">+${money(w.inc, true)}</span> · bills ${money(w.bills, true)}${P.start === null ? '' : ` · PNC Shared ends at <b class="${w.end < 0 ? 'neg' : ''}">${money(w.end, true)}</b>${w.low.v < w.end && w.low.v < (w.w ? P.weeks[w.w - 1].end : P.start) ? `, lowest ${money(w.low.v, true)} on ${rfShort(w.low.d)}` : ''}`}</span></td></tr>`;
+  const items = w => w.idx.map(i => upRowHtml(P.rows[i], P.bal[i], P.start)).join('') || '<tr><td colspan="8" class="muted">Nothing expected.</td></tr>';
+  $('rfNear').innerHTML = (P.start === null ? '' : `<tr class="tot"><td></td><td>${esc(UP_SHARED)} today</td><td></td><td></td><td class="n">${money(P.start, true)}</td><td></td><td></td><td></td></tr>`)
+    + P.weeks.slice(0, RF_WEEKS_NEAR).map(w => wkHead(w) + items(w)).join('');
+  /* the eight weeks after, one line a week, each opening to its items */
+  $('rfFar').innerHTML = P.weeks.slice(RF_WEEKS_NEAR).map(w => { const live = w.idx.filter(i => !P.rows[i].paidTx), big = live.filter(i => !P.rows[i].inc).sort((a, b) => P.rows[b].amt - P.rows[a].amt).slice(0, 3);
+    const open = RFW_OPEN.has(w.w), net = w.inc - w.bills;
+    return `<tr class="rf-wrow"><td><b>Week ${w.w + 1}</b><br><span class="note">${rfShort(w.a)} to ${rfShort(w.b)}</span><br><button class="btn sec small rf-wkbtn" type="button" data-rfwk="${w.w}" aria-expanded="${open}">${open ? 'Hide items' : `Show ${w.idx.length} item${w.idx.length === 1 ? '' : 's'}`}</button></td><td class="n pos">${w.inc ? '+' + money(w.inc, true) : ''}</td><td class="n">${w.bills ? money(w.bills, true) : ''}</td><td class="n ${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '−'}${money(Math.abs(net), true)}</td>`
+      + `<td class="n"><b class="${w.end < 0 ? 'neg' : ''}">${P.start === null ? '' : money(w.end, true)}</b></td><td class="n ${w.low.v < 0 ? 'neg' : ''}">${P.start === null ? '' : money(w.low.v, true) + `<br><span class="note">${rfShort(w.low.d)}</span>`}</td>`
+      + `<td class="wrap">${big.map(i => `${esc(P.rows[i].label || P.rows[i].desc)} ${money(P.rows[i].amt)}`).join('<br>') || '<span class="muted">Nothing</span>'}</td></tr>`
+      + `<tr class="rf-items"${open ? '' : ' hidden'}><td colspan="7"><div class="tbl rf-tbl"><table><tbody class="rf-body">${items(w)}</tbody></table></div></td></tr>`; }).join('');
+  /* add form lists */
+  const isInc = $('rfType').value === 'income', cats = S.config.categories.filter(c => isInc ? c.type === 'Income' : (c.type === 'Expense' || c.type === 'Savings' || c.type === 'Transfer' || c.name === 'Card Payment')).map(c => c.name).sort((a, b) => a.localeCompare(b));
+  const kc = $('rfCat').value; $('rfCat').innerHTML = opts(cats, 'Choose a category'); if (cats.includes(kc)) $('rfCat').value = kc;
+  const ka = $('rfAcct').value; $('rfAcct').innerHTML = opts(S.config.accounts.map(a => a.name), 'Any account (optional)'); $('rfAcct').value = ka || (acctInfo(UP_SHARED) ? UP_SHARED : '');
+}
+document.addEventListener('click', e => {
+  const wk = e.target.closest('[data-rfwk]');
+  if (wk){ const w = +wk.dataset.rfwk; if (RFW_OPEN.has(w)) RFW_OPEN.delete(w); else RFW_OPEN.add(w); renderRf(); return; }
+  const fa = e.target.closest('[data-rva]');
+  if (fa){ RV_ACCTS = fa.dataset.rva === 'all' ? null : new Set([UP_SHARED]); rvKeep(); renderReview(); }
+});
+document.addEventListener('change', e => {
+  const cb = e.target.closest('[data-rvacct]'); if (!cb) return;
+  const all = S.config.accounts.map(a => a.name), n = cb.dataset.rvacct;
+  if (!RV_ACCTS) RV_ACCTS = new Set(all);
+  if (cb.checked) RV_ACCTS.add(n); else RV_ACCTS.delete(n);
+  if (RV_ACCTS.size === all.length) RV_ACCTS = null;
+  else if (!RV_ACCTS.size){ RV_ACCTS = new Set([n]); toast('At least one account stays chosen'); }
+  RV_PICK_OPEN = true; rvKeep(); renderReview();
+});
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('rv-pick')) RV_PICK_OPEN = e.target.open; }, true);
+function rvKeep(){ try { localStorage.setItem('rvAccts', JSON.stringify(RV_ACCTS ? [...RV_ACCTS] : null)); } catch (e) {} }
+$('rfCush').addEventListener('change', async () => {
+  const v = Math.max(0, Math.round((+$('rfCush').value || 0) * 100) / 100); S.config.rfCushion = v;
+  try { await setDoc(ref('meta','config'), S.config); toast(v ? `Keeping ${money(v, true)} in PNC Shared` : 'No cushion kept'); } catch (err) { toast('Could not save: ' + (err.code || err.message)); }
+  renderRf();
+});
+$('rfAddBtn').addEventListener('click', () => { const b = $('rfAddBox'); b.hidden = !b.hidden; if (!b.hidden){ if (!$('rfDateIn').value) $('rfDateIn').value = upISO(new Date(Date.now() + 864e5)); $('rfDesc').focus(); } });
+$('rfAddCancel').addEventListener('click', () => { $('rfAddBox').hidden = true; $('rfAddErr').textContent = ''; });
+$('rfType').addEventListener('change', () => { $('rfCat').value = ''; renderRf(); });
+$('rfAddSave').addEventListener('click', async () => {
+  const date = $('rfDateIn').value, desc = $('rfDesc').value.trim(), amt = parseFloat($('rfAmt').value), rep = $('rfRep').value;
+  if (!date || !desc || !(amt > 0)){ $('rfAddErr').textContent = 'Enter a date, what it is, and an amount.'; return; }
+  UP.items.push(Object.assign({ id:uid(), type:$('rfType').value, date, desc, amount:Math.round(amt * 100) / 100, cat:$('rfCat').value, account:$('rfAcct').value, created:Date.now() }, rep ? { repeat:rep } : {}));
+  $('rfDesc').value = ''; $('rfAmt').value = ''; $('rfRep').value = ''; $('rfAddErr').textContent = ''; $('rfAddBox').hidden = true;
+  await upSave(); renderUpcoming(); toast('Added to Coming up');
+});
+window.__rf = { rfProject, rvAnalyze, catUnused, catPrune, catRestore, v64cats, detectBills, rvPlannedBy };
 /* ---------- Data: import ---------- */
 function serialToISO(v){
   if (v == null || v === '') return '';
